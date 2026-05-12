@@ -1,0 +1,87 @@
+.logo-loop-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 3rem 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  margin-top: 2rem;
+}
+
+.logo-loop-track {
+  display: flex;
+  width: max-content;
+  animation: loop 20s linear infinite;
+  gap: 4rem;
+  padding: 0 2rem;
+}
+
+.logo-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0.6;
+  transition: all 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  filter: grayscale(1);
+}
+
+.logo-item:hover {
+  opacity: 1;
+  filter: grayscale(0);
+}
+
+.logo-icon-box {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: var(--primary, #5227FF);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.logo-loop-fade {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 150px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.logo-loop-fade.left {
+  left: 0;
+  background: linear-gradient(to right, #000000, transparent);
+}
+
+.logo-loop-fade.right {
+  right: 0;
+  background: linear-gradient(to left, #000000, transparent);
+}
+
+@keyframes loop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.33%);
+  }
+}
+
+/* For dark mode / black background apps */
+:root {
+  --primary: #5227FF;
+}
